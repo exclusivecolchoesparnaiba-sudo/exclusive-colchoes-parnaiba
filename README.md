@@ -20,3 +20,33 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 select * from lead_resumo_diario;               -- resumo por dia/evento/produto
 select * from lead_events order by created_at desc limit 100;
 ```
+
+## Banner de campanha (trocar a cada campanha)
+
+O banner logo abaixo do menu vem da tabela **`campaign_banners`** no Supabase
+(Supabase → Table Editor → `campaign_banners`). O site mostra a campanha com
+`ativo = true`, dentro do período `inicio`/`fim`, de maior `prioridade`.
+A troca aparece no site em até **5 minutos**, sem precisar publicar de novo.
+
+**Nova campanha:** duplique a linha atual (ou insira uma nova), preencha os campos
+e marque `ativo`. Desmarque `ativo` da campanha antiga (ou deixe a nova com
+`prioridade` maior). Sem nenhuma campanha ativa, o banner simplesmente some.
+
+| Campo | Para que serve |
+|---|---|
+| `campanha` | Nome interno (aparece nas estatísticas de clique) |
+| `ativo` | Liga/desliga o banner |
+| `inicio` / `fim` | Opcional: agenda início e fim automáticos |
+| `prioridade` | Se houver mais de uma ativa, vence a maior |
+| `modo` | `texto` (o site monta o banner) ou `imagem` (arte pronta) |
+| `selo`, `titulo`, `destaque`, `subtitulo` | Textos do modo `texto` |
+| `tema` | `escuro`, `azul` ou `claro` (modo `texto`) |
+| `botao_texto` | Texto do botão |
+| `mensagem_whatsapp` | Mensagem que já vem escrita no WhatsApp |
+| `mostrar_contagem` | Contagem regressiva até `fim` |
+| `imagem_desktop_url` | Arte para computador — **2400 × 750 px** |
+| `imagem_mobile_url` | Arte para celular — **1080 × 1080 px** |
+| `texto_alternativo` | Descrição da arte (acessibilidade e Google) |
+
+Para usar arte pronta: envie as imagens em Supabase → Storage → bucket `site`
+(pasta `banners/`), copie a URL pública e cole nos campos de imagem.

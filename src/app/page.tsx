@@ -7,12 +7,19 @@ import { Diferenciais, ComoFunciona, Loja, FAQ, Footer } from '@/components/Sect
 import { FinalCTA } from '@/components/FinalCTA';
 import { Dicas } from '@/components/Dicas';
 import { FloatingWhats } from '@/components/FloatingWhats';
+import { CampaignBanner } from '@/components/CampaignBanner';
+import { getActiveCampaign } from '@/lib/campaign';
 
-export default function Home() {
+// Revalida a página a cada 5 min para refletir trocas de campanha feitas no Supabase.
+export const revalidate = 300;
+
+export default async function Home() {
+  const campaign = await getActiveCampaign();
   return (
     <>
       <Header />
-      <main>
+      <main id="topo" className="pt-[72px]">
+        {campaign && <CampaignBanner campaign={campaign} />}
         <Hero />
         <Marquee />
         <Collection />

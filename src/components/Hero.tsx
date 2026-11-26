@@ -5,11 +5,11 @@ import { site, asset } from '@/lib/site';
 
 export function Hero() {
   return (
-    <section id="topo" className="relative overflow-hidden pt-[72px]">
+    <section id="inicio" className="relative overflow-hidden">
       {/* fundo */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full bg-brand-100/70 blur-3xl" />
-        <div className="absolute -left-32 top-1/3 h-[420px] w-[420px] rounded-full bg-sand-200/80 blur-3xl" />
+        <div className="absolute -right-40 top-40 h-[560px] w-[560px] rounded-full bg-brand-100/60 blur-[110px]" />
+        <div className="absolute -left-32 top-1/2 h-[420px] w-[420px] rounded-full bg-sand-200/80 blur-[110px]" />
       </div>
 
       <div className="container grid items-center gap-12 pb-16 pt-10 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-16">
