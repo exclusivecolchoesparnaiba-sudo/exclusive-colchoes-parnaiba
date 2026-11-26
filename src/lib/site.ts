@@ -26,8 +26,11 @@ export const site = {
   },
   geo: { lat: -2.9103917, lng: -41.7416 },
 
-  hours: [{ days: 'Segunda a sábado', time: '08h às 18h' }],
-  hoursSchema: ['Mo-Sa 08:00-18:00'],
+  hours: [
+    { days: 'Segunda a sexta', time: '08h às 18h' },
+    { days: 'Sábado', time: '08h às 12h' },
+  ],
+  hoursSchema: ['Mo-Fr 08:00-18:00', 'Sa 08:00-12:00'],
 
   googleRating: '5,0',
   googleUrl: 'https://share.google/NdyyL8XpK7ARcAJew',

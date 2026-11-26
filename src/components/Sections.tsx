@@ -190,13 +190,14 @@ export function Loja() {
               <div>
                 <Clock className="h-6 w-6 text-brand" strokeWidth={1.6} />
                 <h3 className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-ink-mute">Horário</h3>
-                {site.hours.map((h) => (
-                  <p key={h.days} className="mt-2 text-lg leading-snug">
-                    {h.days}
-                    <br />
-                    {h.time}
-                  </p>
-                ))}
+                <dl className="mt-2 space-y-1 text-lg leading-snug">
+                  {site.hours.map((h) => (
+                    <div key={h.days}>
+                      <dt className="inline">{h.days}: </dt>
+                      <dd className="inline text-ink-soft">{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <a
                   href={site.googleUrl}
                   target="_blank"
