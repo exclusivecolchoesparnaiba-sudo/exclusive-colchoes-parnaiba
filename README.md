@@ -50,3 +50,13 @@ e marque `ativo`. Desmarque `ativo` da campanha antiga (ou deixe a nova com
 
 Para usar arte pronta: envie as imagens em Supabase → Storage → bucket `site`
 (pasta `banners/`), copie a URL pública e cole nos campos de imagem.
+
+## Painel de administrador
+
+- Acesse **/admin** e entre com o e-mail e a senha de administrador.
+- Logado, o site mostra o botão **"Painel do banner"** (canto inferior esquerdo), com:
+  ativar/desativar, editar, **substituir** (cria um novo e desativa os outros),
+  excluir, enviar artes e prévia ao vivo. As mudanças aparecem no site na hora.
+- **Trocar senha** e **Sair** ficam no rodapé do painel.
+- Novos administradores: crie o usuário em Supabase → Authentication → Users e
+  adicione o `id` dele na tabela `admins`.

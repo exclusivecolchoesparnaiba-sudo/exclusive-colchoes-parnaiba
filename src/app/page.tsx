@@ -9,6 +9,7 @@ import { Dicas } from '@/components/Dicas';
 import { FloatingWhats } from '@/components/FloatingWhats';
 import { CampaignBanner } from '@/components/CampaignBanner';
 import { getActiveCampaign } from '@/lib/campaign';
+import { AdminGate } from '@/components/admin/AdminGate';
 
 // Revalida a página a cada 5 min para refletir trocas de campanha feitas no Supabase.
 export const revalidate = 300;
@@ -33,6 +34,7 @@ export default async function Home() {
       </main>
       <Footer />
       <FloatingWhats />
+      <AdminGate />
     </>
   );
 }
