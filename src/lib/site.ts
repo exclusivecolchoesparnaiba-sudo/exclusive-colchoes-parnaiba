@@ -6,7 +6,7 @@ export const site = {
   shortName: 'Exclusive Colchões',
   city: 'Parnaíba',
   state: 'PI',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://exclusive-colchoes-parnaiba.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://exclusivecolchoesortobom.com.br',
 
   /** WhatsApp de vendas (somente dígitos, com DDI 55 + DDD). Fonte: banner da fachada da loja. */
   whatsapp: '5586999757814',
