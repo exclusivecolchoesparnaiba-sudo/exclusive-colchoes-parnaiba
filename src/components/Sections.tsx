@@ -331,18 +331,18 @@ export function FAQ() {
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-28 pt-20 text-white/70 md:pb-12">
+    <footer className="bg-ink pb-32 pt-12 text-white/70 md:pb-12 md:pt-20">
       <div className="container">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <a href="#topo" className="inline-block text-white" aria-label="Voltar ao topo">
-              <Logo className="h-16 w-auto" />
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 flex items-center gap-5 md:col-span-2 md:block lg:col-span-1">
+            <a href="#topo" className="inline-block shrink-0 text-white" aria-label="Voltar ao topo">
+              <Logo className="h-12 w-auto md:h-16" />
             </a>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed">
-              Loja especializada Ortobom em Parnaíba-PI. Colchões, bases e acessórios com atendimento personalizado.
+            <p className="text-[0.8rem] leading-relaxed md:mt-6 md:max-w-xs md:text-sm">
+              Loja especializada Ortobom em Parnaíba-PI, com atendimento personalizado.
             </p>
           </div>
-          <div>
+          <div className="hidden lg:block">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Navegue</h3>
             <ul className="mt-5 space-y-3 text-sm">
               <li><a className="hover:text-white" href="#colchoes">Colchões</a></li>
@@ -352,12 +352,12 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Loja</h3>
-            <address className="mt-5 space-y-3 text-sm not-italic">
+            <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white md:text-xs">Loja</h3>
+            <address className="mt-3 space-y-2 text-[0.8rem] leading-snug not-italic md:mt-5 md:space-y-3 md:text-sm">
               <p>
                 {site.address.street}
                 <br />
-                {site.address.district}, {site.address.city} – {site.address.state}
+                {site.address.district}, {site.address.city}
               </p>
               {site.hours.map((h) => (
                 <p key={h.days}>
@@ -367,30 +367,30 @@ export function Footer() {
             </address>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Contato</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white md:text-xs">Contato</h3>
+            <ul className="mt-3 space-y-2.5 text-[0.8rem] md:mt-5 md:space-y-3 md:text-sm">
               <li>
                 <WhatsLink source="footer" className="inline-flex items-center gap-2 hover:text-white">
-                  <WhatsIcon className="h-4 w-4" /> {site.whatsappDisplay}
+                  <WhatsIcon className="h-4 w-4 shrink-0" /> {site.whatsappDisplay}
                 </WhatsLink>
               </li>
               <li>
                 <a className="inline-flex items-center gap-2 hover:text-white" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                  <InstagramIcon className="h-4 w-4" /> {site.instagramHandle}
+                  <InstagramIcon className="h-4 w-4 shrink-0" /> Instagram
                 </a>
               </li>
               <li>
                 <a className="inline-flex items-center gap-2 hover:text-white" href={site.mapsDirections} target="_blank" rel="noopener noreferrer">
-                  <MapPin className="h-4 w-4" /> Como chegar
+                  <MapPin className="h-4 w-4 shrink-0" /> Como chegar
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} Exclusive Colchões Ortobom · Parnaíba-PI. Todos os direitos reservados.</p>
-          <p>Ortobom é marca registrada. Imagens de produtos meramente ilustrativas.</p>
+        <div className="mt-10 flex flex-col gap-1.5 border-t border-white/10 pt-6 text-[0.7rem] leading-relaxed text-white/45 md:mt-16 md:flex-row md:justify-between md:gap-3 md:pt-8 md:text-xs">
+          <p>© {new Date().getFullYear()} Exclusive Colchões Ortobom · Parnaíba-PI</p>
+          <p>Ortobom é marca registrada. Imagens meramente ilustrativas.</p>
         </div>
       </div>
     </footer>

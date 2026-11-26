@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { products, categories, type Product } from '@/lib/products';
@@ -15,6 +15,13 @@ const msg = (p: Product) =>
 export function Collection() {
   const [filter, setFilter] = useState<Filter>('todos');
   const [active, setActive] = useState<Product | null>(null);
+  const railRef = useRef<HTMLUListElement>(null);
+
+  // No carrossel mobile, volta ao primeiro colchão sempre que o filtro muda.
+  const selectFilter = (id: Filter) => {
+    setFilter(id);
+    railRef.current?.scrollTo({ left: 0, behavior: 'auto' });
+  };
 
   const list = useMemo(
     () =>
@@ -50,7 +57,7 @@ export function Collection() {
                   key={c.id}
                   role="tab"
                   aria-selected={filter === c.id}
-                  onClick={() => setFilter(c.id)}
+                  onClick={() => selectFilter(c.id)}
                   className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium transition ${
                     filter === c.id
                       ? 'border-ink bg-ink text-white'
@@ -68,6 +75,7 @@ export function Collection() {
           <span className="font-semibold text-ink">{list.length} modelos</span> · deslize para ver mais →
         </p>
         <motion.ul
+          ref={railRef}
           layout
           className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-3"
         >

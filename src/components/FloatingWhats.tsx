@@ -46,13 +46,13 @@ export function FloatingWhats() {
         </WhatsLink>
       </div>
 
-      {/* Mobile: barra fixa inferior */}
+      {/* Mobile: botão fixo flutuante, afastado da borda da tela */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/[0.06] bg-sand-50/90 px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur-xl transition-transform duration-500 md:hidden ${
-          show ? 'translate-y-0' : 'translate-y-full'
+        className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 px-5 pb-[calc(env(safe-area-inset-bottom)+20px)] transition-all duration-500 md:hidden ${
+          show ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
         }`}
       >
-        <WhatsLink source="barra-mobile" className="btn-whats w-full">
+        <WhatsLink source="barra-mobile" className="btn-whats pointer-events-auto w-full !shadow-lift">
           <WhatsIcon />
           Falar no WhatsApp
         </WhatsLink>
