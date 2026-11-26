@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
+  ArrowDown,
+  ArrowUp,
   Check,
   ChevronLeft,
   ImageIcon,
@@ -44,7 +46,7 @@ type Draft = {
   desativarOutros: boolean;
 };
 
-const emptyDraft = (): Draft => ({
+const emptyDraft = (desativarOutros = false): Draft => ({
   campanha: '',
   modo: 'texto',
   selo: '',
@@ -60,7 +62,7 @@ const emptyDraft = (): Draft => ({
   fim: '',
   mostrar_contagem: false,
   ativo: true,
-  desativarOutros: true,
+  desativarOutros,
 });
 
 const toLocal = (iso: string | null) => {
@@ -138,7 +140,6 @@ export function AdminPanel() {
     const { data, error } = await supabase()
       .from('campaign_banners')
       .select('*')
-      .order('ativo', { ascending: false })
       .order('prioridade', { ascending: false })
       .order('created_at', { ascending: false });
     if (!error && data) setRows(data as Row[]);
@@ -186,6 +187,24 @@ export function AdminPanel() {
     setBusy(false);
     if (error) return flash('Não foi possível excluir.');
     await publish('Banner excluído.');
+  };
+
+  /** Move um banner na ordem do carrossel (troca de posição com o vizinho). */
+  const move = async (idx: number, dir: -1 | 1) => {
+    const j = idx + dir;
+    if (j < 0 || j >= rows.length) return;
+    const order = [...rows];
+    [order[idx], order[j]] = [order[j], order[idx]];
+    setBusy(true);
+    const n = order.length;
+    const changes = order
+      .map((r, k) => ({ id: r.id, prioridade: (n - k) * 10, old: r.prioridade }))
+      .filter((x) => x.prioridade !== x.old);
+    for (const ch of changes) {
+      await supabase().from('campaign_banners').update({ prioridade: ch.prioridade }).eq('id', ch.id);
+    }
+    setBusy(false);
+    await publish('Ordem atualizada.');
   };
 
   const save = async (d: Draft) => {
@@ -242,7 +261,8 @@ export function AdminPanel() {
   };
 
   if (!isAdmin) return null;
-  const live = rows.find((r) => status(r).label === 'No ar');
+  const liveList = rows.filter((r) => status(r).label === 'No ar');
+  const live = liveList[0];
 
   return (
     <>
@@ -306,25 +326,38 @@ export function AdminPanel() {
               ) : (
                 <div className="p-5">
                   <div className="rounded-2xl border border-ink/[0.07] bg-white p-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">No ar agora</p>
-                    <p className="mt-1 text-lg font-semibold">{live ? live.campanha : 'Nenhum banner ativo'}</p>
-                    <p className="mt-1 text-sm text-ink-soft">
-                      {live
-                        ? 'Este é o banner que os visitantes veem abaixo do menu.'
-                        : 'Sem banner ativo, a área do banner fica oculta no site.'}
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">
+                      No ar agora {liveList.length > 0 && `(${liveList.length})`}
+                    </p>
+                    {liveList.length ? (
+                      <ol className="mt-2 space-y-1">
+                        {liveList.map((r, k) => (
+                          <li key={r.id} className="flex items-center gap-2 text-[0.95rem] font-semibold">
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-[0.65rem] text-emerald-700">
+                              {k + 1}
+                            </span>
+                            {r.campanha}
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p className="mt-1 text-lg font-semibold">Nenhum banner ativo</p>
+                    )}
+                    <p className="mt-2 text-sm text-ink-soft">
+                      {liveList.length > 1
+                        ? 'Os banners alternam sozinhos a cada 6 segundos, nesta ordem.'
+                        : live
+                          ? 'Este é o banner que os visitantes veem abaixo do menu.'
+                          : 'Sem banner ativo, a área do banner fica oculta no site.'}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <button onClick={() => setDraft(emptyDraft())} className="btn-dark !min-h-[44px] !px-5 !text-sm">
+                      <button onClick={() => setDraft(emptyDraft(false))} className="btn-dark !min-h-[44px] !px-5 !text-sm">
                         <Plus className="h-4 w-4" />
-                        {live ? 'Substituir banner' : 'Criar banner'}
+                        {live ? 'Adicionar banner' : 'Criar banner'}
                       </button>
                       {live && (
-                        <button
-                          onClick={() => toggle(live)}
-                          disabled={busy}
-                          className="btn-ghost !min-h-[44px] !px-5 !text-sm"
-                        >
-                          <Power className="h-4 w-4" /> Desativar
+                        <button onClick={() => setDraft(emptyDraft(true))} className="btn-ghost !min-h-[44px] !px-5 !text-sm">
+                          <Pencil className="h-4 w-4" /> Substituir {liveList.length > 1 ? 'todos' : 'banner'}
                         </button>
                       )}
                     </div>
@@ -333,8 +366,11 @@ export function AdminPanel() {
                   <h3 className="mb-3 mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">
                     Todos os banners ({rows.length})
                   </h3>
+                  {rows.length > 1 && (
+                    <p className="-mt-1 mb-3 text-xs text-ink-mute">Use as setas para definir a ordem de exibição no carrossel.</p>
+                  )}
                   <ul className="space-y-3">
-                    {rows.map((r) => {
+                    {rows.map((r, idx) => {
                       const st = status(r);
                       return (
                         <li key={r.id} className="rounded-2xl border border-ink/[0.07] bg-white p-4">
@@ -374,6 +410,26 @@ export function AdminPanel() {
                             >
                               <Trash2 className="h-3.5 w-3.5" /> Excluir
                             </button>
+                            {rows.length > 1 && (
+                              <span className="ml-auto flex gap-1">
+                                <button
+                                  onClick={() => move(idx, -1)}
+                                  disabled={busy || idx === 0}
+                                  aria-label={`Subir ${r.campanha}`}
+                                  className="flex h-9 w-9 items-center justify-center rounded-full bg-ink/[0.06] hover:bg-ink/[0.1] disabled:opacity-30"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  onClick={() => move(idx, 1)}
+                                  disabled={busy || idx === rows.length - 1}
+                                  aria-label={`Descer ${r.campanha}`}
+                                  className="flex h-9 w-9 items-center justify-center rounded-full bg-ink/[0.06] hover:bg-ink/[0.1] disabled:opacity-30"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" />
+                                </button>
+                              </span>
+                            )}
                           </div>
                         </li>
                       );

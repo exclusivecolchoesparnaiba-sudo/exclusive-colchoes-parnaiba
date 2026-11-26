@@ -86,10 +86,10 @@ export function CampaignBanner({ campaign: c }: { campaign: Campaign }) {
 
   const t = themes[c.tema] ?? themes.escuro;
   return (
-    <div className="container pt-4 md:pt-6">
+    <div className="container flex h-full flex-col pt-4 md:pt-6">
       <section
         aria-label={c.texto_alternativo || c.campanha}
-        className={`relative overflow-hidden rounded-3xl md:rounded-[2rem] ${t.box}`}
+        className={`relative flex flex-1 flex-col justify-center overflow-hidden rounded-3xl md:rounded-[2rem] ${t.box}`}
       >
         <div aria-hidden className={`pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full blur-3xl ${t.glow}`} />
         <div aria-hidden className={`pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full blur-3xl ${t.glow}`} />

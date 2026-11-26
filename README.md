@@ -24,8 +24,9 @@ select * from lead_events order by created_at desc limit 100;
 ## Banner de campanha (trocar a cada campanha)
 
 O banner logo abaixo do menu vem da tabela **`campaign_banners`** no Supabase
-(Supabase → Table Editor → `campaign_banners`). O site mostra a campanha com
-`ativo = true`, dentro do período `inicio`/`fim`, de maior `prioridade`.
+(Supabase → Table Editor → `campaign_banners`). O site mostra **todas** as campanhas com
+`ativo = true` dentro do período `inicio`/`fim` (até 8). Com mais de uma, vira um carrossel
+que troca a cada 6 s, na ordem de `prioridade` (maior primeiro).
 A troca aparece no site em até **5 minutos**, sem precisar publicar de novo.
 
 **Nova campanha:** duplique a linha atual (ou insira uma nova), preencha os campos
