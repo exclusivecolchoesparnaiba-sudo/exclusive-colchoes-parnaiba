@@ -8,7 +8,7 @@ import { WhatsIcon, WhatsLink } from './ui';
 const nav = [
   { href: '#colchoes', label: 'Colchões' },
   { href: '#ideal', label: 'Colchão ideal' },
-  { href: '#diferenciais', label: 'Por que a Exclusive' },
+  { href: '#dicas', label: 'Dicas de sono' },
   { href: '#loja', label: 'A loja' },
   { href: '#duvidas', label: 'Dúvidas' },
 ];

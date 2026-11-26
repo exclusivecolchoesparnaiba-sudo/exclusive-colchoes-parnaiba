@@ -5,6 +5,7 @@ import { Collection } from '@/components/Collection';
 import { Quiz } from '@/components/Quiz';
 import { Diferenciais, ComoFunciona, Loja, FAQ, Footer } from '@/components/Sections';
 import { FinalCTA } from '@/components/FinalCTA';
+import { Dicas } from '@/components/Dicas';
 import { FloatingWhats } from '@/components/FloatingWhats';
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <Collection />
         <Quiz />
         <Diferenciais />
+        <Dicas />
         <ComoFunciona />
         <Loja />
         <FAQ />
