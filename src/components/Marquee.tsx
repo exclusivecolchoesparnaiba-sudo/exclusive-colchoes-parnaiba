@@ -1,11 +1,11 @@
 const items = [
   'Molas ensacadas',
-  'Colchões ortopédicos',
+  'Linha Premium Ortobom',
   'Tecnologia No Turn',
   'Até 10x sem juros',
   'Entrega em Parnaíba e região',
   'Atendimento personalizado',
-  'Garantia oficial Ortobom',
+  '5 anos de garantia',
   'Bases, cabeceiras e travesseiros',
 ];
 

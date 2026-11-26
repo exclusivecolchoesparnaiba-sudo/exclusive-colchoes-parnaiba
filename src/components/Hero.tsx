@@ -23,7 +23,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-            Colchões Ortobom de molas ensacadas, híbridos e ortopédicos, com atendimento de quem entende de sono.
+            Colchões da linha premium Ortobom, com molas ensacadas e espumas de alta tecnologia e 5 anos de garantia. Atendimento de quem entende de sono.
             Escolha com calma, tire dúvidas e receba condições especiais pelo WhatsApp.
           </p>
 
@@ -65,8 +65,8 @@ export function Hero() {
             <li className="flex items-center gap-2.5">
               <BadgeCheck className="h-4 w-4 shrink-0 text-brand" />
               <span>
-                <strong className="block text-ink">100% Ortobom</strong>
-                garantia de fábrica
+                <strong className="block text-ink">5 anos</strong>
+                de garantia
               </span>
             </li>
           </ul>
@@ -75,12 +75,12 @@ export function Hero() {
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-lift sm:aspect-[5/5] lg:aspect-[4/5]">
             <Image
-              src={asset('site/hero.webp')}
-              alt="Quarto elegante com colchão Ortobom e vista para a natureza"
+              src={asset('site/hero-premium.webp')}
+              alt="Quarto aconchegante com colchão Ortobom Exclusive Foam"
               fill
               priority
               sizes="(min-width:1024px) 46vw, 100vw"
-              className="object-cover object-[50%_55%]"
+              className="object-cover object-[45%_50%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
             <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-6 sm:bottom-6">

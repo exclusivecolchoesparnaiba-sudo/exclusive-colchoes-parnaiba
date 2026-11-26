@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { products, categories, type Product } from '@/lib/products';
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Ruler, ShieldCheck, X } from 'lucide-react';
+import { products, categories, sizes, WARRANTY_YEARS, type Product } from '@/lib/products';
 import { FirmnessMeter, Reveal, WhatsIcon, WhatsLink } from './ui';
 
 type Filter = (typeof categories)[number]['id'];
@@ -26,7 +26,7 @@ export function Collection() {
   const list = useMemo(
     () =>
       products.filter((p) =>
-        filter === 'todos' ? true : filter === 'firmes' ? p.firmness >= 4 : p.category === filter,
+        filter === 'todos' ? true : p.category === filter,
       ),
     [filter],
   );
@@ -36,13 +36,13 @@ export function Collection() {
       <div className="container">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow">Coleção Ortobom</p>
+            <p className="eyebrow">Linha Premium Ortobom</p>
             <h2 className="mt-5 text-display-lg font-semibold">
-              Encontre o conforto <span className="serif-accent text-brand">sob medida</span> para você.
+              Conforto premium com <span className="serif-accent text-brand">{WARRANTY_YEARS} anos de garantia.</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-ink-soft">
-              Uma seleção dos modelos Ortobom que você encontra na Exclusive. Toque no colchão para ver os detalhes e peça
-              valores direto no WhatsApp.
+              Trabalhamos com a linha premium Ortobom: colchões de molas ensacadas e espuma de alta tecnologia, todos com{' '}
+              {WARRANTY_YEARS} anos de garantia. Toque no colchão para ver os detalhes e peça valores no WhatsApp.
             </p>
           </Reveal>
 
@@ -136,7 +136,7 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        className="relative block w-full overflow-hidden rounded-3xl bg-sand-100 text-left"
+        className="relative block w-full overflow-hidden rounded-3xl border border-ink/[0.06] bg-white text-left"
         aria-label={`Ver detalhes do colchão ${p.name}`}
       >
         <div className="relative aspect-[4/4.2]">
@@ -171,6 +171,14 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: () => void }) {
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{p.tech}</p>
         <h3 className="mt-2 text-2xl font-semibold tracking-tight">Colchão {p.name}</h3>
         <p className="mt-1.5 text-ink-soft">{p.tagline}</p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8rem] font-medium text-ink-mute">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-brand" /> {WARRANTY_YEARS} anos de garantia
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Ruler className="h-4 w-4 text-brand" /> {p.height} cm de altura
+          </span>
+        </p>
         <div className="mt-5">
           <FirmnessMeter value={p.firmness} label={p.firmnessLabel} />
         </div>
@@ -235,7 +243,7 @@ function QuickView({ product, onClose }: { product: Product | null; onClose: () 
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative aspect-square bg-sand-100 md:aspect-auto md:h-full md:min-h-[560px]">
+            <div className="relative aspect-square bg-white md:aspect-auto md:h-full md:min-h-[560px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={idx}
@@ -250,7 +258,7 @@ function QuickView({ product, onClose }: { product: Product | null; onClose: () 
                     alt={`Colchão Ortobom ${product.name} – foto ${idx + 1}`}
                     fill
                     sizes="(min-width:768px) 50vw, 100vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -291,8 +299,20 @@ function QuickView({ product, onClose }: { product: Product | null; onClose: () 
               </h3>
               <p className="mt-4 leading-relaxed text-ink-soft">{product.description}</p>
 
-              <div className="mt-7 rounded-2xl bg-white p-5 shadow-soft">
-                <FirmnessMeter value={product.firmness} label={product.firmnessLabel} />
+              <div className="mt-7 grid grid-cols-2 gap-3">
+                <div className="rounded-2xl bg-white p-4 shadow-soft">
+                  <ShieldCheck className="h-5 w-5 text-brand" />
+                  <p className="mt-2 text-sm font-semibold">{WARRANTY_YEARS} anos de garantia</p>
+                  <p className="text-xs text-ink-mute">Linha Premium Ortobom</p>
+                </div>
+                <div className="rounded-2xl bg-white p-4 shadow-soft">
+                  <Ruler className="h-5 w-5 text-brand" />
+                  <p className="mt-2 text-sm font-semibold">{product.height} cm de altura</p>
+                  <p className="text-xs text-ink-mute">{sizes.join(', ')}</p>
+                </div>
+                <div className="col-span-2 rounded-2xl bg-white p-5 shadow-soft">
+                  <FirmnessMeter value={product.firmness} label={product.firmnessLabel} />
+                </div>
               </div>
 
               <ul className="mt-7 space-y-3">
@@ -320,7 +340,7 @@ function QuickView({ product, onClose }: { product: Product | null; onClose: () 
                   Pedir valores e tamanhos no WhatsApp
                 </WhatsLink>
                 <p className="mt-3 text-center text-xs text-ink-mute">
-                  Disponível em diversos tamanhos. Fotos ilustrativas, cama box vendida separadamente.
+                  Fotos ilustrativas. Cama box vendida separadamente.
                 </p>
               </div>
             </div>

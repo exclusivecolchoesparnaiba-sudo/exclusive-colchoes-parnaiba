@@ -64,7 +64,7 @@ function score(p: Product, a: Answers) {
   let s = 0;
   const target = a.feel === 'macio' ? 2.3 : a.feel === 'firme' ? 4.5 : 3.1;
   s += 4 - Math.abs(p.firmness - target) * 1.6;
-  if (a.feel === 'nao-sei' && p.id === 'absolut-hybrid') s += 2;
+  if (a.feel === 'nao-sei' && p.id === 'exclusive-gel') s += 2;
   if (a.feel === 'macio' && p.traits.plush) s += 1.2;
   if (a.who === 'casal' && p.traits.couple) s += 1.5;
   if (a.who === 'familia' && p.traits.value) s += 1.5;
@@ -141,7 +141,7 @@ export function Quiz() {
 
           <div className="mt-10 hidden items-center gap-4 lg:flex">
             <div className="relative h-20 w-20 overflow-hidden rounded-2xl">
-              <Image src={asset('site/toque.webp')} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={asset('site/detalhe-gel.webp')} alt="" fill sizes="80px" className="object-cover" />
             </div>
             <p className="max-w-xs text-sm text-white/60">
               Prefere sentir pessoalmente? Venha deitar nos colchões do nosso showroom na Av. São Sebastião.

@@ -15,7 +15,7 @@ const perks = [
   {
     icon: Armchair,
     title: 'Showroom para testar',
-    text: 'Deite, compare firmezas e sinta a diferença entre molas ensacadas, híbridos e espumas.',
+    text: 'Deite, compare firmezas e sinta a diferença entre os modelos de molas ensacadas e de espuma.',
   },
   {
     icon: Wallet,
@@ -29,8 +29,8 @@ const perks = [
   },
   {
     icon: ShieldCheck,
-    title: 'Garantia oficial Ortobom',
-    text: 'Produtos originais de fábrica, com a garantia e a qualidade de uma das maiores marcas do país.',
+    title: '5 anos de garantia',
+    text: 'Trabalhamos com a linha premium Ortobom: produtos originais de fábrica com 5 anos de garantia.',
   },
   {
     icon: Layers,
@@ -130,8 +130,8 @@ export function ComoFunciona() {
         <Reveal delay={150} className="relative">
           <div className="relative aspect-square overflow-hidden rounded-[2rem]">
             <Image
-              src={asset('site/quarto-orion.webp')}
-              alt="Quarto com colchão Ortobom Orion"
+              src={asset('site/quarto-sleep.webp')}
+              alt="Quarto com colchão Ortobom Exclusive Sleep"
               fill
              
               sizes="(min-width:1024px) 45vw, 100vw"
@@ -140,7 +140,7 @@ export function ComoFunciona() {
           </div>
           <div className="absolute -bottom-6 -left-2 w-44 overflow-hidden rounded-2xl border-4 border-sand-100 shadow-lift sm:-left-8 sm:w-56">
             <div className="relative aspect-square">
-              <Image src={asset('site/frescor.webp')} alt="Detalhe do tecido Fresh Touch" fill sizes="224px" className="object-cover" />
+              <Image src={asset('site/detalhe-gold.webp')} alt="Detalhe do Pillow Top do colchão Gold Ultragel" fill sizes="224px" className="object-cover" />
             </div>
           </div>
         </Reveal>
@@ -273,7 +273,7 @@ const faqs = [
   },
   {
     q: 'Os produtos têm garantia?',
-    a: 'Sim. Todos os produtos são originais Ortobom e contam com a garantia oficial de fábrica. O prazo varia conforme o modelo e é informado no momento da compra.',
+    a: 'Sim. Trabalhamos com a linha premium Ortobom, com produtos originais de fábrica e 5 anos de garantia. Os detalhes da garantia de cada modelo são informados no momento da compra.',
   },
   {
     q: 'Vocês vendem cama box, cabeceira e travesseiros?',

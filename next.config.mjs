@@ -3,6 +3,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === '1',
     remotePatterns: [{ protocol: 'https', hostname: 'astuwzbfmqjmhcxwdwkc.supabase.co', pathname: '/storage/v1/object/public/site/**' }],
   },
   poweredByHeader: false,

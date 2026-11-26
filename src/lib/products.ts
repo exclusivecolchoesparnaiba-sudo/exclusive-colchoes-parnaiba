@@ -1,11 +1,15 @@
-export type Category = 'molas' | 'hibrido' | 'espuma';
+import { asset } from './site';
+
+export type Category = 'molas' | 'espuma';
 
 export type Product = {
   id: string;
   name: string;
   category: Category;
   tech: string;
-  /** 1 = muito macio · 5 = muito firme */
+  /** Altura do colchão, em cm (catálogo comercial Ortobom). */
+  height: number;
+  /** 1 = muito macio · 5 = muito firme (sensação aproximada) */
   firmness: number;
   firmnessLabel: string;
   badge?: string;
@@ -18,243 +22,128 @@ export type Product = {
   traits: { cool?: boolean; couple?: boolean; spine?: boolean; value?: boolean; plush?: boolean };
 };
 
-import { asset } from './site';
+const img = (id: string, n: number) => Array.from({ length: n }, (_, i) => asset(`premium/${id}-${i + 1}.webp`));
 
-const img = (id: string, n: number) => Array.from({ length: n }, (_, i) => asset(`produtos/${id}-${i + 1}.webp`));
+/** Linha Premium Ortobom vendida pela Exclusive — 5 anos de garantia. */
+export const WARRANTY_YEARS = 5;
+
+export const sizes = ['Solteiro', 'Solteirão', 'Casal', 'Queen', 'King'];
 
 export const products: Product[] = [
   {
-    id: 'orion',
-    name: 'Orion',
+    id: 'exclusive-gel',
+    name: 'Exclusive Gel',
     category: 'molas',
     tech: 'Molas ensacadas',
+    height: 34,
     firmness: 3,
     firmnessLabel: 'Equilibrado',
-    badge: 'Premium',
-    tagline: 'Inspirado na constelação mais brilhante do céu.',
+    badge: 'Pillow Top Gel',
+    tagline: 'Um colchão imponente, fresco e acolhedor.',
     description:
-      'Para quem divide a cama e quer descanso de verdade. O Orion junta conforto, suporte e durabilidade: molas ensacadas individualmente reduzem o “balanço” quando um se mexe, e o bordado com espuma Hipermacia Gel cria uma superfície fresca e acolhedora.',
+      'Um colchão imponente com bordado em matelassê em espuma macia, que eleva a sensação de conforto e aconchego. O Pillow Top Touch em espuma viscoelástica com gel tem células de memória que moldam o formato do corpo, e o gel deixa o colchão mais fresco. A espuma extra firme e a dupla camada de espuma firme entregam mais sustentação e durabilidade.',
     highlights: [
-      'Molas ensacadas individualmente',
-      'Bordado com espuma Hipermacia Gel',
-      'Malha de alta gramatura, toque aveludado',
-      'Silencioso e com ótima absorção de impacto',
+      'Pillow Top Touch em espuma viscoelástica com gel',
+      'Molas Superpocket ensacadas individualmente',
+      'Dupla camada de espuma firme selada',
+      'Tecido antiderrapante na base',
     ],
     idealFor: ['Casais', 'Quem sente calor à noite'],
-    images: img('orion', 4),
-    traits: { cool: true, couple: true },
+    images: [asset('premium/exclusive-gel-2.webp'), asset('premium/exclusive-gel-3.webp')],
+    traits: { cool: true, couple: true, plush: true },
   },
   {
-    id: 'bellona',
-    name: 'Bellona',
+    id: 'gold-ultragel',
+    name: 'Gold Ultragel',
     category: 'molas',
-    tech: 'Molas ensacadas + viscoelástico',
-    firmness: 3,
-    firmnessLabel: 'Equilibrado',
-    badge: 'Clássico de luxo',
-    tagline: 'Requinte e sofisticação em cada detalhe.',
+    tech: 'Molas ensacadas',
+    height: 32,
+    firmness: 3.5,
+    firmnessLabel: 'Firme com toque macio',
+    badge: 'Ultragel',
+    tagline: 'Sofisticação dourada com frescor a noite toda.',
     description:
-      'Um clássico entre os colchões de mola, com nobreza em cada detalhe. A espuma viscoelástica com células de memória molda-se ao corpo e alivia pontos de pressão, enquanto as molas superpocket reduzem a transferência de movimento entre o casal.',
+      'Acabamento sofisticado em tons dourados, com Pillow Top bordado e camada de conforto em espuma Ultragel termorreguladora, que proporciona sensação de frescor. As molas Superpocket ensacadas individualmente acompanham as curvas do corpo e reduzem a transferência de movimento. Sistema No Turn: não precisa virar o colchão.',
     highlights: [
-      'Espuma viscoelástica com memória',
-      'Molas superpocket ensacadas',
-      'Espumas de suporte ultra firme e extra firme',
-      'Acabamento de alto padrão',
+      'Camada de conforto em espuma Ultragel termorreguladora',
+      'Molas Superpocket ensacadas individualmente',
+      'Pillow Top com bordado sofisticado',
+      'Sistema No Turn',
     ],
-    idealFor: ['Casais', 'Alívio de pontos de pressão'],
-    images: img('bellona', 4),
-    traits: { couple: true, plush: true },
+    idealFor: ['Casais', 'Quem sente calor à noite'],
+    images: img('gold-ultragel', 3),
+    traits: { cool: true, couple: true, spine: true },
   },
   {
-    id: 'absolut-hybrid',
-    name: 'Absolut Hybrid',
-    category: 'hibrido',
-    tech: 'Híbrido · Dupla face',
-    firmness: 3,
-    firmnessLabel: 'Macio de um lado, firme do outro',
-    badge: 'Dois em um',
-    tagline: 'Seu descanso, seu jeito.',
-    description:
-      'Com a exclusiva Tecnologia Dupla Conforto, oferece um lado macio e outro mais firme para você escolher como quer dormir. Combina espuma viscoelástica D33, molas Nanolastic bicônicas e espuma sustentável AG80.',
-    highlights: [
-      'Tecnologia Dupla Conforto: lado macio e lado firme',
-      'Espuma viscoelástica D33',
-      'Molas Nanolastic bicônicas',
-      'Espuma sustentável AG80',
-    ],
-    idealFor: ['Quem está em dúvida sobre a firmeza', 'Casais com preferências diferentes'],
-    images: img('absolut-hybrid', 3),
-    traits: { couple: true, spine: true, plush: true },
-  },
-  {
-    id: 'liberty',
-    name: 'Liberty',
+    id: 'exclusive-sleep',
+    name: 'Exclusive Sleep',
     category: 'molas',
-    tech: 'Molas superpocket',
+    tech: 'Molas ensacadas + espuma HR',
+    height: 32,
+    firmness: 4,
+    firmnessLabel: 'Firme',
+    badge: 'Espuma HR',
+    tagline: 'Postura correta e conforto individualizado.',
+    description:
+      'Bordado em matelassê em manta acrílica e tecido em malha de alta gramatura, que elevam a maciez e a vida útil do colchão. A espuma HR (High Resilience) promove melhor adequação da coluna, aliviando dores e garantindo melhor postura durante o sono. As molas Superpocket ensacadas moldam as curvas do corpo.',
+    highlights: [
+      'Camada de conforto em espuma HR (High Resilience)',
+      'Molas Superpocket ensacadas individualmente',
+      'Malha de alta gramatura com toque suave',
+      'Sistema No Turn',
+    ],
+    idealFor: ['Quem sente dores nas costas', 'Casais'],
+    images: img('exclusive-sleep', 2),
+    traits: { spine: true, couple: true, value: true },
+  },
+  {
+    id: 'new-freedom',
+    name: 'New Freedom',
+    category: 'molas',
+    tech: 'Molas ensacadas + Pillow Top',
+    height: 32,
     firmness: 2.5,
     firmnessLabel: 'Macio e acolhedor',
-    badge: 'Sustentável',
-    tagline: 'Sensação de pillow top desde o primeiro uso.',
+    badge: 'Pillow Top Visco',
+    tagline: 'Qualidade, beleza e conforto privilegiado.',
     description:
-      'Molas superpocket ensacadas, espuma HR e acabamento super soft. O tecido Oceancare é feito com fios reciclados de garrafas PET e a malha belga mantém a aparência bonita por mais tempo. Com tecnologia No Turn, não precisa virar.',
+      'A combinação de molas Superpocket ensacadas individualmente, Pillow Top com espuma viscoelástica (tecnologia desenvolvida pela NASA) e tecido em malha super soft. As molas reduzem a vibração em toda a superfície e o Pillow Top proporciona uma acomodação perfeita para um repouso restaurador. Design sofisticado e sistema No Turn.',
     highlights: [
-      'Molas superpocket com movimento independente',
-      'Tecido Oceancare (fios de PET reciclado)',
-      'Malha belga super soft',
-      'Tecnologia No Turn',
+      'Pillow Top em espuma viscoelástica',
+      'Molas Superpocket ensacadas individualmente',
+      'Camada de sustentação em espuma D33',
+      'Malha com toque super soft',
     ],
-    idealFor: ['Quem gosta de colchão macio', 'Quem muda de posição à noite'],
-    images: img('liberty', 4),
+    idealFor: ['Quem gosta de colchão macio', 'Casais'],
+    images: img('new-freedom', 1),
     traits: { plush: true, couple: true },
   },
   {
-    id: 'orthopur',
-    name: 'Orthopur',
+    id: 'exclusive-foam',
+    name: 'Exclusive Foam',
     category: 'espuma',
-    tech: 'Espumas certificadas',
-    firmness: 3.5,
-    firmnessLabel: 'Firme com toque macio',
-    badge: 'Fresh Touch',
-    tagline: 'Conforto e frescor contínuo, noite após noite.',
-    description:
-      'Revestimento em malha Soft Stretch de alta gramatura com tecnologia Fresh Touch e microfuros que mantêm o colchão arejado. Por dentro, viscoelástico que se adapta ao corpo e espumas macia e extra firme para manter o alinhamento postural.',
-    highlights: [
-      'Tecnologia Fresh Touch',
-      'Malha Soft Stretch com microfuros',
-      'Espuma viscoelástica',
-      'Bordado em espuma Super Soft',
-    ],
-    idealFor: ['Quem sente calor', 'Alívio de pressão'],
-    images: img('orthopur', 4),
-    traits: { cool: true, spine: true },
-  },
-  {
-    id: 'pro-saude-superpocket',
-    name: 'Pró Saúde Superpocket',
-    category: 'molas',
-    tech: 'Molas ensacadas',
-    firmness: 3,
-    firmnessLabel: 'Equilibrado',
-    tagline: 'Estabilidade que não incomoda o parceiro.',
-    description:
-      'Molas superpocket ensacadas individualmente que trabalham de forma independente: não transferem movimento e deixam a cama mais silenciosa. A ventilação interna melhora a passagem de ar, reduzindo umidade e calor.',
-    highlights: [
-      'Molas superpocket ensacadas',
-      'Ventilação interna',
-      'Não transfere movimento',
-      'Sensação mais fresca em noites quentes',
-    ],
-    idealFor: ['Casais', 'Ótimo custo-benefício'],
-    images: img('pro-saude-superpocket', 4),
-    traits: { couple: true, cool: true, value: true },
-  },
-  {
-    id: 'pro-saude-nanolastic',
-    name: 'Pró Saúde Nanolastic',
-    category: 'molas',
-    tech: 'Molas Nanolastic',
-    firmness: 3,
-    firmnessLabel: 'Equilibrado',
-    tagline: 'Inovação e conforto se encontram.',
-    description:
-      'Molas Nanolastic bicônicas com resistência progressiva ao peso, que se adaptam ao corpo e minimizam os movimentos noturnos. O revestimento atua como isolante térmico, mantendo a temperatura agradável durante toda a noite.',
-    highlights: [
-      'Molas Nanolastic bicônicas',
-      'Resistência progressiva ao peso',
-      'Revestimento com isolamento térmico',
-      'Design moderno',
-    ],
-    idealFor: ['Toda a família', 'Ótimo custo-benefício'],
-    images: img('pro-saude-nanolastic', 4),
-    traits: { value: true, cool: true },
-  },
-  {
-    id: 'pro-forca',
-    name: 'Pró Força',
-    category: 'espuma',
-    tech: 'Espuma HR alta resiliência',
-    firmness: 4.5,
-    firmnessLabel: 'Firme',
-    tagline: 'Firmeza e sustentação para a coluna.',
-    description:
-      'Núcleo em espuma HR (alta resiliência) que distribui o peso de forma uniforme, com espuma extra firme de alta densidade e ecologicamente sustentável. Malha Soft Stretch com matelassê para um toque agradável e arejado. Tecnologia No Turn.',
-    highlights: [
-      'Núcleo em espuma HR',
-      'Espuma extra firme de alta densidade',
-      'Malha Soft Stretch',
-      'Tecnologia No Turn',
-    ],
-    idealFor: ['Quem precisa de firmeza', 'Coluna alinhada'],
-    images: img('pro-forca', 4),
-    traits: { spine: true, value: true },
-  },
-  {
-    id: 'ortopedico-premium',
-    name: 'Ortopédico Premium',
-    category: 'espuma',
-    tech: 'Espuma ultra firme',
-    firmness: 5,
-    firmnessLabel: 'Ultra firme',
-    badge: 'Ortopédico',
-    tagline: 'Um marco de qualidade e suporte.',
-    description:
-      'Espuma ultra firme de alta performance para suporte excepcional e durabilidade prolongada. Tecido Ecobambu, macio e resistente, e estrutura interna em madeira de reflorestamento tratada contra fungos, cupins e brocas. Tecnologia No Turn.',
-    highlights: [
-      'Espuma ultra firme de alta performance',
-      'Tecido Ecobambu',
-      'Madeira de reflorestamento tratada',
-      'Tecnologia No Turn',
-    ],
-    idealFor: ['Quem sente dores nas costas', 'Quem prefere bem firme'],
-    images: img('ortopedico-premium', 4),
-    traits: { spine: true },
-  },
-  {
-    id: 'pro-saude-extra',
-    name: 'Pró Saúde Extra',
-    category: 'espuma',
-    tech: 'Espuma D33 extra firme',
+    tech: 'Espuma HR',
+    height: 30,
     firmness: 4,
     firmnessLabel: 'Firme',
-    tagline: 'Um convite diário ao cuidado com você.',
+    badge: 'Sem molas',
+    tagline: 'Design moderno e robusto, suporte na medida.',
     description:
-      'Lâmina de espuma extra firme D33, certificada 100% em poliuretano, com bordado em matelassê preenchido com espuma D20 para um toque macio sem perder a firmeza. Tecido antiderrapante na parte inferior para mais estabilidade.',
+      'Design moderno e robusto, com espuma HR (High Resilience), uma espuma de alta tecnologia e elasticidade que oferece melhor suporte nos pontos de pressão do corpo. O tecido em malha é elegante e leve, com toque suave, e o bordado em matelassê com manta acrílica e espuma extra firme entrega maciez, sustentação e durabilidade.',
     highlights: [
-      'Espuma extra firme D33 certificada',
-      'Matelassê com espuma D20',
-      'Tecido antiderrapante na base',
-      'Acabamento elegante',
+      'Espuma HR (High Resilience)',
+      'Espuma certificada firme 100% poliuretano',
+      'Bordado em matelassê com manta acrílica',
+      'Sistema No Turn',
     ],
-    idealFor: ['Alinhamento postural', 'Ótimo custo-benefício'],
-    images: img('pro-saude-extra', 4),
-    traits: { spine: true, value: true },
-  },
-  {
-    id: 'pro-saude-ortopedico',
-    name: 'Pró Saúde Ortopédico',
-    category: 'espuma',
-    tech: 'Espuma firme selada',
-    firmness: 4,
-    firmnessLabel: 'Firme',
-    tagline: 'Estrutura firme e aconchegante.',
-    description:
-      'Camada extra de espuma Firme Selada 100% poliuretano, desenvolvida para o alinhamento correto da coluna. Tecido bordado em matelassê com toque suave e tratamento antibacteriano para mais higiene e durabilidade.',
-    highlights: [
-      'Espuma Firme Selada 100% PU',
-      'Tratamento antibacteriano',
-      'Bordado em matelassê',
-      'Alinhamento da coluna',
-    ],
-    idealFor: ['Quem busca firmeza', 'Ótimo custo-benefício'],
-    images: img('pro-saude-ortopedico', 4),
+    idealFor: ['Quem prefere colchão de espuma', 'Quem busca firmeza'],
+    images: img('exclusive-foam', 3),
     traits: { spine: true, value: true },
   },
 ];
 
-export const categories: { id: 'todos' | Category | 'firmes'; label: string }[] = [
+export const categories: { id: 'todos' | Category; label: string }[] = [
   { id: 'todos', label: 'Todos' },
-  { id: 'molas', label: 'Molas' },
-  { id: 'hibrido', label: 'Híbrido' },
+  { id: 'molas', label: 'Molas ensacadas' },
   { id: 'espuma', label: 'Espuma' },
-  { id: 'firmes', label: 'Mais firmes' },
 ];

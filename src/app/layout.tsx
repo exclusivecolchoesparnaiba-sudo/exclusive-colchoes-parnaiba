@@ -9,7 +9,7 @@ import { products } from '@/lib/products';
 
 const title = 'Exclusive Colchões Ortobom Parnaíba | Loja especializada Ortobom';
 const description =
-  'Loja especializada Ortobom em Parnaíba-PI. Colchões de molas ensacadas, híbridos e ortopédicos com atendimento consultivo, até 10x sem juros e entrega em Parnaíba e região. Fale no WhatsApp.';
+  'Loja especializada Ortobom em Parnaíba-PI. Linha premium de colchões Ortobom com 5 anos de garantia, molas ensacadas e espuma HR, atendimento consultivo, até 10x sem juros e entrega em Parnaíba e região. Fale no WhatsApp.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     'colchão Parnaíba',
     'Ortobom Parnaíba',
     'loja de colchões Parnaíba',
-    'colchão ortopédico',
+    'colchão Exclusive Gel',
+    'colchão Gold Ultragel',
+    'colchão Ortobom 5 anos de garantia',
     'colchão molas ensacadas',
     'cama box Parnaíba',
     'Exclusive Colchões',
@@ -32,9 +34,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description,
-    images: [{ url: asset('og.jpg'), width: 1200, height: 630, alt: 'Exclusive Colchões Ortobom Parnaíba' }],
+    images: [{ url: asset('og-premium.jpg'), width: 1200, height: 630, alt: 'Exclusive Colchões Ortobom Parnaíba' }],
   },
-  twitter: { card: 'summary_large_image', title, description, images: [asset('og.jpg')] },
+  twitter: { card: 'summary_large_image', title, description, images: [asset('og-premium.jpg')] },
   robots: { index: true, follow: true },
   icons: { icon: asset('icon.png'), apple: asset('apple-icon.png') },
   formatDetection: { telephone: false },
